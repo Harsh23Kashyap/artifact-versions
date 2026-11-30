@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "actual_workflows_replayed": 96,
+  "prediction_rows_checked": 1728,
+  "imports_producer_or_resolver": false,
+  "scope": "Independent disk replay verifies oracle/read digests, metrics, reachability and strong-control tie. It does not independently reimplement every prediction algorithm.",
+  "study_sha256": "52bf028763b4b1d58e480c5f603c6c70ebf4ece94d99814dc8eaa07e6dd80e3a"
+}

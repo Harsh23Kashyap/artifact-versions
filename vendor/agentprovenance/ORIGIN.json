@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/EdenWuyifan/AgentProvenance",
+  "commit": "79d4c8ceffa6b0db9efdcfe031defcf64b686047",
+  "source": "agent_provenance_backend/app.py",
+  "source_sha256": "653fc670dfe0591b36fe5127a1d2e7f1c064cfc24ffa566c3aca8a21bc31b630",
+  "functions": [
+    "clean_string",
+    "basename",
+    "truncate",
+    "safe_id",
+    "unique",
+    "sanitize_value",
+    "normalize_tool_calls",
+    "output_metadata",
+    "output_entity",
+    "output_keys",
+    "referenced_refs",
+    "summarize",
+    "edge_key",
+    "args_use_output",
+    "artifact_evidence",
+    "edge_from",
+    "exact_artifact_edges",
+    "build_graph"
+  ],
+  "constants": [
+    "MAX_LABEL_LENGTH",
+    "MAX_ARRAY_ITEMS",
+    "MAX_OBJECT_KEYS",
+    "MAX_STRING_LENGTH",
+    "MAX_SUMMARY_DEPTH",
+    "OUTPUT_METADATA_KEYS"
+  ],
+  "modifications": "Exact function source segments; restricted standard-library imports. No API app, environment loader, cache or provider code imported.",
+  "license": "MIT",
+  "read_scope": "All830lines of app.py read. Joined module not used."
+}

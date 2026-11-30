@@ -1,0 +1,16 @@
+{
+  "schema": "artifact-versions/freeze-v1",
+  "recorded": "2026-11-30T07:24:47.039887+00:00",
+  "evaluation_executed": false,
+  "files": {
+    "PROTOCOL.md": "d17a52a1d60bafd294da712c268ae62860ec8fccbcd4c3289af2bdfb308d3b71",
+    "workflows.py": "a06fb720551d55ea288faa3be904394202bd9972bd81abf47bc6d39a1094ee8f",
+    "resolvers.py": "1488b43f8dbc9fe03d2f0a059a39554d965b9a5cb955e82ae3812e77d581136e",
+    "study.py": "f81ec4857eb9b4ba1676fdfe8cbb2a68cb6c41946b745a4a54cdb330d668a20f",
+    "validate.py": "c23752abed5ac6e5e3c8d77fd8147516e2d2b1551f1b897bdedc9faefb318654",
+    "tests/test_contracts.py": "e148aba7df1c51e07440928bc08b06ed015674988b28630dbf95edd4d0f1bda5",
+    "vendor/agentprovenance/native.py": "b4e52bbfd167403cbf98777fa0133376dc3178270afb296ac7a61c96fb4c6c08",
+    "vendor/agentprovenance/ORIGIN.json": "9a8d0c1dc25e539a0311e8b9754371a8c7f5ee6a5f2968fb36c30212fdd38ab1",
+    "vendor/agentprovenance/LICENSE": "b7a00a7fefbf1666442545bc9e196f39cfa91ef687baad0b853b2096881012f6"
+  }
+}

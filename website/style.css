@@ -5,7 +5,7 @@
   --soft: #eae4dd;
   --ink: #332b26;
   --muted: #64564c;
-  --line: #9a887b;
+  --line: #8e7b6f;
   --accent: #8a3d1b;
   --good: #386049;
   --bad: #a02f36;
@@ -723,3 +723,6 @@ body[data-large-type="true"] .evidence-panel {
 }
 
 .timeline g, .timeline path { transition: opacity 240ms var(--ease); }
+.controls label, .record > *, .section-heading > *, .impact > * { min-width: 0; }
+.controls select { width: 100%; min-width: 0; }
+h1, h2, h3, .record a { overflow-wrap: anywhere; }

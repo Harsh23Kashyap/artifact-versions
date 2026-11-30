@@ -106,6 +106,7 @@
     return `<table><caption>${escape(caption)}</caption><thead><tr>${headers.map((h) => `<th scope="col">${escape(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((v) => `<td>${escape(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
   function render() {
+    const scale = Math.max(1, parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")) || 1);
     const [item, row] = current();
     selectButtons("families", names, family, (key) => {
       family = key;
@@ -119,19 +120,15 @@
       resetReveal();
       render();
     });
-    $("variation").replaceChildren(
-      ...data.cases
-        .filter((c) => c.family === family)
-        .map(
-          (c, i) =>
-            new Option(
-              `Variation ${i + 1} · ${c.seed}`,
-              String(i),
-              false,
-              i === variation,
-            ),
-        ),
-    );
+    if ($("variation").dataset.family !== family) {
+      $("variation").replaceChildren(
+        ...data.cases
+          .filter((c) => c.family === family)
+          .map((c, i) => new Option(`Variation ${i + 1} · ${c.seed}`, String(i))),
+      );
+      $("variation").dataset.family = family;
+    }
+    $("variation").value = String(variation);
     $("method").value = method;
     $("case-title").textContent = names[family];
     $("case-description").textContent = descriptions[family];
@@ -167,12 +164,12 @@
       .join("");
     const width = Math.max(660, ordered.length * 160 + 40);
     $("timeline").innerHTML =
-      `<svg class="timeline" viewBox="0 0 ${width} 320" role="img" aria-label="${escape(names[family])}: ${row.metrics.tp} correct, ${row.metrics.fp} false and ${row.metrics.fn} missed links. Equivalent table below."><path class="rail" d="M32 110H${width - 32}M32 230H${width - 32}"/>${paths}${ordered
+      `<svg class="timeline" style="min-width:${width * scale}px" viewBox="0 0 ${width * scale} ${320 * scale}" role="img" aria-label="${escape(names[family])}: ${row.metrics.tp} correct, ${row.metrics.fp} false and ${row.metrics.fn} missed links. Equivalent table below."><g style="--font-scale:1" transform="scale(${scale})"><path class="rail" d="M32 110H${width - 32}M32 230H${width - 32}"/>${paths}${ordered
         .map((call, i) => {
           const p = position[call.id];
           return `<g class="${i >= revealed ? "inactive" : ""}"><circle class="node ${event === call.id ? "chosen" : ""}" cx="${p.x}" cy="${p.y}" r="12"/><text x="${p.x - 34}" y="${p.y + 36}">${escape(call.id)}</text><text x="${p.x - 34}" y="${p.y + 58}">${escape(call.response.name)}</text></g>`;
         })
-        .join("")}</svg>`;
+        .join("")}</g></svg>`;
     selectButtons(
       "events",
       Object.fromEntries(
@@ -220,12 +217,13 @@
     );
   }
   function summaries() {
+    const scale = Math.max(1, parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-scale")) || 1);
     const rows = Object.entries(conditions).map(([key, label]) => [
       label,
       data.held_out_summary[key].inspector,
     ]);
     $("summary-chart").innerHTML =
-      `<svg class="result-chart" viewBox="0 0 1000 270" role="img" aria-label="Held-out inspector: paths 48 correct and 36 missed; digests 72 correct and 12 missed; versions 84 correct and zero missed. No false links. Full table follows.">${[0, 21, 42, 63, 84].map((n) => `<line class="rail" x1="${230 + n * 8}" x2="${230 + n * 8}" y1="24" y2="220"/><text x="${230 + n * 8}" y="250" text-anchor="middle">${n}</text>`).join("")}${rows.map(([label, r], i) => `<text x="0" y="${65 + i * 72}">${escape(label)}</text><rect class="correct-bar" x="230" y="${40 + i * 72}" width="${r.tp * 8}" height="32"/><rect class="missed-bar" x="${230 + r.tp * 8}" y="${40 + i * 72}" width="${r.fn * 8}" height="32"/><text class="bar-note" x="${240 + r.tp * 8}" y="${62 + i * 72}">${r.fn ? r.fn + " missed" : ""}</text>`).join("")}</svg><p class="note">Correct links in copper; missed links in neutral. Counts are out of 84 observed held-out links. All three inspector conditions have zero false links.</p>`;
+      `<svg class="result-chart" style="min-width:${1000 * scale}px" viewBox="0 0 ${1000 * scale} ${270 * scale}" role="img" aria-label="Held-out inspector: paths 48 correct and 36 missed; digests 72 correct and 12 missed; versions 84 correct and zero missed. No false links. Full table follows."><g style="--font-scale:1" transform="scale(${scale})">${[0, 21, 42, 63, 84].map((n) => `<line class="rail" x1="${230 + n * 8}" x2="${230 + n * 8}" y1="24" y2="220"/><text x="${230 + n * 8}" y="250" text-anchor="middle">${n}</text>`).join("")}${rows.map(([label, r], i) => `<text x="0" y="${65 + i * 72}">${escape(label)}</text><rect class="correct-bar" x="230" y="${40 + i * 72}" width="${r.tp * 8}" height="32"/><rect class="missed-bar" x="${230 + r.tp * 8}" y="${40 + i * 72}" width="${r.fn * 8}" height="32"/><text class="bar-note" x="${240 + r.tp * 8}" y="${62 + i * 72}">${r.fn ? r.fn + " missed" : ""}</text>`).join("")}</g></svg><p class="note">Correct links in copper; missed links in neutral. Counts are out of 84 observed held-out links. All three inspector conditions have zero false links.</p>`;
     const all = [];
     for (const [c, label] of Object.entries(conditions))
       for (const [m, r] of Object.entries(data.held_out_summary[c]))
@@ -326,6 +324,7 @@
       ),
     );
     document.body.dataset.largeType = String(scale >= 1.8);
+    if (data) { render(); summaries(); }
   }
   document.addEventListener("ui-font-scale", textScale);
   textScale();

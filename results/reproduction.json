@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "fresh_executable_workflows": 96,
+  "all_1728_scientific_rows_equal": true,
+  "first_result_preserved": true,
+  "first_sha256": "52bf028763b4b1d58e480c5f603c6c70ebf4ece94d99814dc8eaa07e6dd80e3a",
+  "fresh_sha256": "76a6a21d6c08591c5cc6e053a458242a4f6554701c662ebb9b7514e902b75dfd",
+  "excluded_comparison_fields": [
+    "recorded",
+    "platform",
+    "python",
+    "seconds",
+    "elapsed_ns"
+  ],
+  "scope": "Fresh controlled file executions and independent oracle replay; not additional independent natural traces."
+}

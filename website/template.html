@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Artifact Versions — which write did this read?</title>
+    <meta
+      name="description"
+      content="An executable provenance study and interactive file-version inspector, anchored to AgentTrails. Explore actual stress-test results, ambiguity and downstream rechecks."
+    />
+    <link rel="icon" href="icon.svg" />
+    <style id="ui-page-styles">
+      @@CSS@@;
+    </style>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#workbench">Skip to version inspector</a>
+    <main id="ui-content">
+      <header class="wrap">
+        <a class="wordmark" href="#">Artifact Versions</a>
+        <nav aria-label="Main">
+          <a href="#workbench">Inspect</a><a href="#results">Results</a
+          ><a href="#record">Study</a
+          ><button id="theme" aria-label="Switch to dark theme">
+            Dark theme
+          </button>
+        </nav>
+      </header>
+      <section class="wrap hero">
+        <div>
+          <p class="byline">A provenance study by Harsh Kashyap</p>
+          <h1>Same filename.<br />Different history.</h1>
+          <p>
+            A file was overwritten. A later step read an older version. Which
+            dependency should an inspector draw?
+          </p>
+          <a class="primary" href="#workbench"
+            >Inspect a stale read <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <figure class="hero-visual">
+          <svg
+            viewBox="0 0 620 330"
+            role="img"
+            aria-label="Two writes share one filename. An explicit version link identifies the earlier write used by a read."
+          >
+            <path class="rail" d="M45 105H570M45 245H570" />
+            <path class="link" d="M105 105C105 185 465 165 465 245" />
+            <path class="ghost" d="M295 105C295 180 465 165 465 245" />
+            <circle class="event" cx="105" cy="105" r="13" />
+            <circle class="event" cx="295" cy="105" r="13" />
+            <circle class="event" cx="465" cy="245" r="13" />
+            <g class="svg-label">
+              <text x="45" y="49">source.csv</text>
+              <text x="45" y="292">report.csv</text>
+              <text x="85" y="149">v1</text>
+              <text x="275" y="149">v2</text>
+              <text x="375" y="211">read v1</text>
+            </g>
+          </svg>
+          <figcaption>
+            An explanatory sketch. The workbench below replays executed file
+            reads.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="study-line wrap" aria-label="Study scope">
+        <p><strong>96</strong> executed workflows</p>
+        <p><strong>8</strong> constructed families</p>
+        <p><strong>3</strong> evidence conditions</p>
+        <p>
+          Anchored to <a href="https://arxiv.org/abs/2607.18816">AgentTrails</a>
+        </p>
+      </section>
+      <section id="workbench" class="wrap section" tabindex="-1">
+        <div class="section-heading">
+          <div>
+            <p class="byline">The version inspector</p>
+            <h2>Follow the read, then test the link</h2>
+          </div>
+          <p>
+            Saved results from real temporary-file operations. No live agent or
+            model runs in this page.
+          </p>
+        </div>
+        <div id="load-state" role="status">Loading validated observations…</div>
+        <button id="retry" hidden>Retry loading results</button>
+        <div id="application" hidden>
+          <div
+            id="families"
+            class="families"
+            role="group"
+            aria-label="Workflow family"
+          ></div>
+          <div class="controls">
+            <label
+              >Variation<select
+                id="variation"
+                aria-label="Workflow variation"
+              ></select
+            ></label>
+            <fieldset>
+              <legend>Available evidence</legend>
+              <div id="conditions" class="segmented"></div>
+            </fieldset>
+            <label>Linking method<select id="method"></select></label>
+          </div>
+          <div class="work-layout">
+            <div class="diagram-panel">
+              <div class="panel-top">
+                <h3 id="case-title">Workflow</h3>
+                <div class="playback">
+                  <button id="play">Reveal links</button
+                  ><button id="reset">Reset reveal</button>
+                </div>
+              </div>
+              <p id="case-description"></p>
+              <p id="play-state" role="status">All events visible</p>
+              <div
+                class="chart-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Artifact version timeline; scroll horizontally on small screens"
+              >
+                <div id="timeline"></div>
+              </div>
+              <div class="legend">
+                <span><i class="accepted"></i>Inferred link</span
+                ><span><i class="incorrect"></i>False link</span
+                ><span><i class="missing"></i>Missed observed link</span>
+              </div>
+              <p class="note">
+                Numbers are execution-event IDs. Select an event below to
+                inspect its evidence and downstream rechecks.
+              </p>
+              <div
+                id="events"
+                class="event-buttons"
+                role="group"
+                aria-label="Select an event"
+              ></div>
+            </div>
+            <aside class="evidence-panel" aria-labelledby="evidence-title">
+              <p class="byline">Evidence ledger</p>
+              <h3 id="evidence-title">Selected event</h3>
+              <div id="evidence"></div>
+            </aside>
+          </div>
+          <section class="impact" aria-labelledby="impact-title">
+            <div>
+              <p class="byline">Application · change-impact replay</p>
+              <h3 id="impact-title">
+                If this write changes, what needs rechecking?
+              </h3>
+              <p>
+                Compare inferred descendants with the read-boundary oracle. This
+                previews a recheck queue; it does not rerun code or prove
+                semantic invalidity.
+              </p>
+            </div>
+            <div id="impact"></div>
+          </section>
+          <details>
+            <summary>Read the selected graph as a table</summary>
+            <div
+              id="edge-table"
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Inferred and observed direct dependencies"
+            ></div>
+          </details>
+        </div>
+      </section>
+      <section id="results" class="wrap section">
+        <div class="section-heading">
+          <div>
+            <p class="byline">Held-out stress families</p>
+            <h2>More evidence resolves more links</h2>
+          </div>
+          <p>
+            The inspector ties the strong version-aware control. With digests
+            alone, identical writers remain ambiguous.
+          </p>
+        </div>
+        <div
+          id="summary-chart"
+          class="chart-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Held-out link outcomes by evidence condition"
+        ></div>
+        <div class="result-note">
+          <strong>No algorithmic gain over the strong control</strong>
+          <p>
+            The extension is the inspectable evidence ledger and
+            downstream-recheck application. Explicit version IDs are added
+            instrumentation, not information recovered from an uninstrumented
+            trace.
+          </p>
+        </div>
+        <details>
+          <summary>All held-out methods and counts</summary>
+          <div
+            id="summary-table"
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="All held-out method comparisons"
+          ></div>
+        </details>
+      </section>
+      <section id="record" class="wrap section record">
+        <div>
+          <p class="byline">Research record</p>
+          <h2>A small experiment, with its limits visible</h2>
+          <p>
+            The protocol and code were sealed before scoring. A separate checker
+            replayed the recorded file bytes and verified read lineage, metrics
+            and downstream sets. A fresh execution reproduced every scientific
+            comparison record.
+          </p>
+        </div>
+        <div>
+          <details>
+            <summary>What the experiment establishes</summary>
+            <p>
+              Direct file lineage on eight authored stress families, using an
+              unchanged selected deterministic component from the author-linked
+              AgentProvenance implementation. All 96 cases and all 1,728
+              comparisons are retained.
+            </p>
+          </details>
+          <details>
+            <summary>What it does not establish</summary>
+            <p>
+              No natural agent benchmark, LLM-refinement evaluation,
+              concurrent-race guarantee or novel resolver superiority. Twelve
+              variations repeat each family's graph structure. Digest equality
+              alone cannot identify a causal producer. The native graph audit
+              retains merged artifact identities separately from call-level
+              scoring.
+            </p>
+          </details>
+          <details>
+            <summary>Sources, code and retained results</summary>
+            <p>
+              <a href="https://github.com/EdenWuyifan/AgentProvenance"
+                >Original author implementation</a
+              >, MIT, pinned to 79d4c8c. The paper PDF and its figures are not
+              redistributed. All figures on this page were authored for this
+              experiment.
+            </p>
+            <p>
+              <a href="PROTOCOL.md">Fixed protocol</a> ·
+              <a href="FINDINGS.md">Complete findings</a> ·
+              <a href="results.json" download>Download experiment</a> ·
+              <a href="https://github.com/Harsh23Kashyap/artifact-versions"
+                >Code and reproduction</a
+              >
+            </p>
+          </details>
+        </div>
+      </section>
+      <footer class="wrap">
+        <p>Built by Harsh Kashyap with Codex assistance</p>
+        <p>
+          <a href="QUALITY.md">Quality record</a> ·
+          <a href="THIRD_PARTY_NOTICES.md">Credits</a>
+        </p>
+      </footer>
+    </main>
+    @@EDITOR@@
+  </body>
+</html>

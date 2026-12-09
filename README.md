@@ -33,4 +33,4 @@ All browser observations come from validated saved results. Selecting a changed 
 
 The native deterministic routine uses log order. A separate completion-order control exposes that assumption. Explicit version IDs and digests are instrumentation; identical bytes alone cannot identify a unique producer. Native entity collisions and call-level scoring are reported separately.
 
-Authored code is MIT; selected upstream functions retain their MIT license. See THIRD_PARTY_NOTICES.md. The paper PDF, rendered figures, private research notes, QA and email drafts are excluded. Codex assisted implementation and documentation.
+Authored code is MIT; selected upstream functions retain their MIT license. See THIRD_PARTY_NOTICES.md. The paper PDF, rendered figures, private research notes, QA and email drafts are excluded.

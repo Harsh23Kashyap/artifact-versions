@@ -1,0 +1,10 @@
+{
+  "baseline": "80d3f58522a6c51c85c6752923286cc9bddca6e4",
+  "workflow": ".github/workflows/pages.yml",
+  "files": {
+    "README.md": {
+      "before": "04269225b18ebb5a3f066eb2e26db18d1ea7763f53b51286621929587cbecbe4",
+      "after": "02bbd22d329f6c6d8b1835c2543b87108bc14beb877f2e58d8d60c66dcb7b86b"
+    }
+  }
+}

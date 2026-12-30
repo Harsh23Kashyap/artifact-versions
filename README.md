@@ -1,13 +1,13 @@
 # Artifact Versions
 
-An executable provenance stress test and interactive change-impact inspector anchored to AgentTrails and the author-linked AgentProvenance implementation.
+An executable stress test of file-version provenance, with an interactive tool for inspecting which write each read used. The study follows AgentTrails and its author-linked AgentProvenance implementation.
 
 - Application: https://harsh23kashyap.github.io/artifact-versions/
 - Fixed experiment: [PROTOCOL.md](PROTOCOL.md)
 - Actual results and limitations: [FINDINGS.md](FINDINGS.md)
 - Verification and browser audit: [QUALITY.md](QUALITY.md)
 
-The experiment executes 96 small filesystem workflows from eight authored families. Three instrumentation conditions and six methods produce 1,728 retained comparison rows. These are constructed stress cases, not a natural agent benchmark or a reproduction of the paper's complete evaluation. The inspector ties its strong version-aware control. Its extension is the evidence ledger and downstream-recheck application, with ambiguous writers retained as abstentions.
+The experiment executes 96 small filesystem workflows from eight authored families. Three evidence conditions and six methods produce 1,728 comparison rows. These are constructed stress cases, not a natural agent benchmark or a reproduction of the paper's full evaluation. In this test, the inspector matches the version-aware control. It adds an evidence ledger and a downstream-recheck view, while ambiguous writers remain unresolved.
 
 ## Reproduce
 

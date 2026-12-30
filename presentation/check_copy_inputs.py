@@ -9,13 +9,16 @@ def main():
  present=subprocess.run(['git','cat-file','-e',baseline+'^{commit}'],cwd=ROOT,capture_output=True)
  if present.returncode:subprocess.run(['git','fetch','--depth=1','origin',baseline],cwd=ROOT,check=True)
  changed=set(git('diff','--name-only',baseline,'HEAD').decode().splitlines())
- allowed=set(record['files'])|{'presentation/copy_edit.py','presentation/check_copy_inputs.py','presentation/source-copy-edits.json',record['workflow']}
+ reviewed=record.get('reviewed_files',{})
+ allowed=set(record['files'])|set(reviewed)|{'presentation/copy_edit.py','presentation/check_copy_inputs.py','presentation/source-copy-edits.json',record['workflow']}
  assert changed<=allowed, 'Unreviewed changes: '+repr(changed-allowed)
  for name,checks in record['files'].items():
-  assert name.endswith(('.md','.html')),name
+  assert name.endswith(('.md','.html','.js')),name
   before=git('show',baseline+':'+name);after=(ROOT/name).read_bytes()
   assert digest(before)==checks['before'] and digest(after)==checks['after'],name
   assert re.findall(rb'\d+(?:\.\d+)?',before)==re.findall(rb'\d+(?:\.\d+)?',after),name
+ for name,expected in reviewed.items():
+  assert digest((ROOT/name).read_bytes())==expected,name
  # The existing study validators expect original prose as well as original data.
  # Restore only reviewed presentation inputs in this disposable build checkout.
  for name in record['files']:(ROOT/name).write_bytes(git('show',baseline+':'+name))

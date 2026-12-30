@@ -31,13 +31,13 @@
     basename_collision:
       "Two directories contain the same basename; only one file is read.",
     overwrite:
-      "A later write replaces the same path before the current file is read.",
+      "A later write replaces a path before the next step reads it.",
     stale_version:
       "A later write replaces the path, but the consumer reads the earlier snapshot.",
     identical_writers:
       "Independent writes produce identical bytes under the same path.",
     delayed_log:
-      "Execution finished in order, but the consumer log arrived before its producers.",
+      "The consumer ran after its producers, but its log arrived first.",
     compound:
       "A copied artifact and an older source version feed the final output.",
   };
@@ -188,10 +188,10 @@
     let evidence = `<dl><dt>Output path</dt><dd>${escape(selected.response.path)}</dd><dt>Completed counter</dt><dd>${selected.completed}</dd><dt>Observed evidence</dt><dd>${escape(conditions[condition])}</dd></dl>`;
     if (!selected.args.inputs.length)
       evidence +=
-        "<p>This write has no observed file inputs. It is a root in the read-lineage oracle.</p>";
+        "<p>No file inputs were recorded for this write, so it starts the lineage.</p>";
     else if (!decisions.length)
       evidence +=
-        "<p>The native routine exposes inferred links without an input-decision ledger. Inspect the edge table for its links and the observed oracle.</p>";
+        "<p>The native method shows its inferred links but does not explain each decision. Compare those links with the recorded reads in the table.</p>";
     for (const decision of decisions)
       evidence += `<div class="decision"><p class="status">${escape(decision.status)} · ${escape(decision.rule.replaceAll("_", " "))}</p><dl><dt>Read path</dt><dd>${escape(decision.path)}</dd><dt>Eligible candidates</dt><dd>${escape(decision.candidates.join(", ") || "None")}</dd><dt>Accepted writers</dt><dd>${escape(decision.accepted.join(", ") || "None")}</dd></dl></div>`;
     if (condition === "versions")
@@ -199,7 +199,7 @@
     if (condition !== "paths")
       evidence += `<details><summary>Output digest</summary><p style="overflow-wrap:anywhere">${escape(selected.response.digest)}</p></details>`;
     if (row.entity_collisions)
-      evidence += `<p>Native graph: ${row.entity_collisions} repeated entity ${row.entity_collisions === 1 ? "identity" : "identities"}. Call-level links above are scored before merging.</p>`;
+      evidence += `<p>The native graph merges ${row.entity_collisions} repeated entity ${row.entity_collisions === 1 ? "identity" : "identities"}. Link scores above use each call before that merge.</p>`;
     $("evidence").innerHTML = evidence;
     const impact = row.impact.find((i) => i.source === event);
     $("impact").innerHTML =

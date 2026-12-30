@@ -49,4 +49,4 @@ The controlled executors, finite families and explicit version fields make this 
 
 The first run completed in 0.171 seconds on the recorded machine. This tiny workload and in-process resolver timing provide no scalability evidence. The independent validation scope is stated in `results/validation.json`; it does not independently reimplement all prediction algorithms.
 
-The central paper and all four figures were read; the backend app.py was read through all 830 lines. Multi-trace clustering, the optional provider/LLM path and the React frontend were excluded from implementation and evaluation. Original selected functions retain their MIT notice. Codex assisted implementation and documentation.
+Only the deterministic path in the 830-line `app.py` is evaluated here. Multi-trace clustering, the optional language-model path, and the React frontend remain outside scope. Selected upstream functions retain their MIT notice.

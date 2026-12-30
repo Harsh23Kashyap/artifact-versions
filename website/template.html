@@ -32,8 +32,8 @@
           <p class="byline">A provenance study by Harsh Kashyap</p>
           <h1>Same filename.<br />Different history.</h1>
           <p>
-            A file was overwritten. A later step read an older version. Which
-            dependency should an inspector draw?
+            A file was overwritten, but a later step used the earlier contents.
+            Which write should the dependency point to?
           </p>
           <a class="primary" href="#workbench"
             >Inspect a stale read <span aria-hidden="true">↘</span></a
@@ -80,8 +80,8 @@
             <h2>Follow the read, then test the link</h2>
           </div>
           <p>
-            Saved results from real temporary-file operations. No live agent or
-            model runs in this page.
+            The page replays saved temporary-file workflows; it does not run
+            them again.
           </p>
         </div>
         <div id="load-state" role="status">Loading validated observations…</div>
@@ -153,9 +153,9 @@
                 If this write changes, what needs rechecking?
               </h3>
               <p>
-                Compare inferred descendants with the read-boundary oracle. This
-                previews a recheck queue; it does not rerun code or prove
-                semantic invalidity.
+                Compare predicted downstream steps with the file reads recorded
+                in the study. This previews a recheck list; it does not rerun
+                the programs or establish that an output is wrong.
               </p>
             </div>
             <div id="impact"></div>
@@ -179,8 +179,8 @@
             <h2>More evidence resolves more links</h2>
           </div>
           <p>
-            The inspector ties the strong version-aware control. With digests
-            alone, identical writers remain ambiguous.
+            Here, the inspector matches the version-aware control. Digests alone still
+            leave identical writers ambiguous.
           </p>
         </div>
         <div
@@ -193,10 +193,10 @@
         <div class="result-note">
           <strong>No algorithmic gain over the strong control</strong>
           <p>
-            The extension is the inspectable evidence ledger and
-            downstream-recheck application. Explicit version IDs are added
-            instrumentation, not information recovered from an uninstrumented
-            trace.
+            The practical addition is a reviewable evidence ledger and a replay
+            of downstream checks. Version IDs add instrumentation; this study
+            does not show that a trace without those IDs can recover the same
+            links.
           </p>
         </div>
         <details>
@@ -213,7 +213,7 @@
       <section id="record" class="wrap section record">
         <div>
           <p class="byline">Research record</p>
-          <h2>A small experiment, with its limits visible</h2>
+          <h2>A small test of file-version links</h2>
           <p>
             The protocol and code were sealed before scoring. A separate checker
             replayed the recorded file bytes and verified read lineage, metrics
@@ -266,7 +266,7 @@
         <p>Built by Harsh Kashyap</p>
         <p>
           <a href="QUALITY.md">Quality record</a> ·
-          <a href="THIRD_PARTY_NOTICES.md">Credits</a>
+          <a href="THIRD_PARTY_NOTICES.md">Third-party notices</a>
         </p>
       </footer>
     </main>

@@ -49,6 +49,7 @@ class CopyEditor(HTMLParser):
     def handle_data(self,text):
         if any(t in self.stack for t in ('script','style','pre','code','blockquote','svg')): return
         new=replace_copy(text)
+        new = re.sub(r'A file was overwritten, but a later step used the earlier contents\.\s+Which write should the dependency point to\?', 'Follow a read of older file contents back to the write that produced them.', new)
         if new != text:
             assert re.findall(r'\d+(?:\.\d+)?',text)==re.findall(r'\d+(?:\.\d+)?',new), 'Numerical copy changed'
             line,col=self.getpos();start=self.lines[line-1]+col

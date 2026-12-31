@@ -76,8 +76,8 @@ def main():
 }
 </style>
 """
-            assert new.count("</head>") == 1
-            new = new.replace("</head>", narrow_select + "</head>")
+            assert "</head>" in new
+            new = new.replace("</head>", narrow_select + "</head>", 1)
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)

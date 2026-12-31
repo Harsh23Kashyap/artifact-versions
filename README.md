@@ -11,7 +11,7 @@ The experiment executes 96 small filesystem workflows from eight authored famili
 
 ## Reproduce
 
-Python 3.11 or later and Node.js for the optional JavaScript syntax check; the experiment uses only the Python standard library. The original run records its exact Python/platform identity in results/study.json. No model, API key or external dataset is needed.
+Use Python 3.11 or later. The experiment uses the Python standard library. Node.js is needed only for the optional JavaScript syntax check. The original run records its exact Python/platform identity in results/study.json. No model, API key or external dataset is needed.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -25,7 +25,7 @@ python3 -m http.server 8000 --directory website/dist
 
 Open http://localhost:8000 . The source-equivalence fixture retrieves one pinned primary-source file from the author repository if a private source clone is absent, verifies its whole-file SHA-256, and compares the selected function ASTs. It executes no provider, server or environment-loading code from that source. All selected functions retain their MIT notice and origin record.
 
-The fresh reproduction executes new temporary-file workflows, independently replays the byte receipts and compares every scientific case/edge/decision/impact record. It leaves the first study unchanged. Timing/platform fields are excluded from equality; this is reproducibility evidence, not additional independent natural samples. study.py refuses to overwrite the first result and checks every frozen input. Do not delete a result to make a rerun appear original.
+Run the commands in a disposable checkout. The validator and reproduction script write reports to `results/validation.json` and `results/reproduction.json`. The reproduction script runs new temporary-file workflows, independently replays the byte receipts and compares every scientific case, edge, decision and impact record. It preserves `results/study.json`. Timing/platform fields are excluded from equality; this is reproducibility evidence, not additional independent natural samples. study.py refuses to overwrite the first result and checks every frozen input. Do not delete a result to make a rerun appear original.
 
 ## Application boundaries
 

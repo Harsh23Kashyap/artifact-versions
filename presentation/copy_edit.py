@@ -67,6 +67,17 @@ def main():
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
+        if 'id="variation"' in new:
+            narrow_select = """<style>
+@media (max-width: 480px) {
+  .controls label:has(> #variation) { overflow: clip; }
+  #variation { min-height: 1.65em; }
+  #variation:focus-visible { outline-offset: -3px; }
+}
+</style>
+"""
+            assert new.count("</head>") == 1
+            new = new.replace("</head>", narrow_select + "</head>")
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)

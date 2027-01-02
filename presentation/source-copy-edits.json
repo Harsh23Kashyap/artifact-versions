@@ -21,6 +21,7 @@
   },
   "reviewed_files": {
     "QUALITY.md": "d7f3e0edbf8b7856dac9a4c330ca7b92b5db8a57f72eb9bdba7ca9c602601106",
-    "website/UI-REVIEW.md": "0d28b5300c656b1cc6b13b068ffa3d364c8cd450921c87fbb62a2833b3a3f07e"
+    "website/UI-REVIEW.md": "0d28b5300c656b1cc6b13b068ffa3d364c8cd450921c87fbb62a2833b3a3f07e",
+    "website/style.css": "e08fb8c9914b9dac675fd40a3a72804da64c9b23994506847d7c2e24105431ae"
   }
 }

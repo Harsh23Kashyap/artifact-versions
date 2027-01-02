@@ -726,3 +726,7 @@ body[data-large-type="true"] .evidence-panel {
 .controls label, .record > *, .section-heading > *, .impact > * { min-width: 0; }
 .controls select { width: 100%; min-width: 0; }
 h1, h2, h3, .record a { overflow-wrap: anywhere; }
+
+@media (max-width: 48rem) {
+  .hero-visual .svg-label { font-size: 32px; }
+}
